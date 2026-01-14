@@ -1,0 +1,23 @@
+# Machine-specific settings
+settings.local.json
+.credentials.json
+
+# Session/project data (per-machine)
+projects/
+plans/
+todos/
+session-env/
+
+# Transient/generated data
+file-history/
+debug/
+telemetry/
+statsig/
+stats-cache.json
+history.jsonl
+shell-snapshots/
+cache/
+ide/
+
+# Plugins (install per-machine)
+plugins/

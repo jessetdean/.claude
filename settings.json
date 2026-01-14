@@ -1,0 +1,50 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./build/bin/Debug/test_end_to_end_render.exe:*)",
+      "Bash(./build/bin/Debug/test_opencv_only.exe:*)",
+      "Bash(./build/bin/Debug/test_person_detector.exe:*)",
+      "Bash(.test_ml_models.exe --gtest_filter=\"*\")",
+      "Bash(./test_ml_models.exe:*)",
+      "Bash(Out-File -FilePath \"test_output.txt\" -Encoding utf8)"
+    ],
+    "defaultMode": "plan"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NoProfile -File ~/.claude/hooks/check-github-setup.ps1"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NoProfile -File ~/.claude/hooks/create-feature-branch.ps1"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -ExecutionPolicy Bypass -NoProfile -File ~/.claude/hooks/completion-workflow.ps1"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "github@claude-plugins-official": true
+  }
+}
